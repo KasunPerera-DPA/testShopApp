@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Auth0Provider } from "@auth0/nextjs-auth0/client";
+import { Toaster } from "react-hot-toast";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +29,40 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <Auth0Provider>
+          {children}
+          <Toaster
+            position="top-center"
+            toastOptions={{
+              // Default styling for all toasts
+              style: {
+                borderRadius: "12px", // Matches your "Order Summary" modal
+                background: "#ffffff",
+                color: "#374151",
+                border: "1px solid #e5e7eb",
+                boxShadow: "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
+              },
+              // Success toast specific (Lime Green)
+              success: {
+                duration: 3000,
+                iconTheme: {
+                  primary: "#84cc16", // Your lime green color
+                  secondary: "#fff",
+                },
+                style: {
+                  border: "1px solid #84cc16",
+                },
+              },
+              // Error toast specific
+              error: {
+                duration: 4000,
+                style: {
+                  border: "1px solid #ef4444",
+                },
+              },
+            }}
+          />
+        </Auth0Provider>
       </body>
     </html>
   );
