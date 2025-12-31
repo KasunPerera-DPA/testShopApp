@@ -55,6 +55,7 @@ const TopBar: React.FC<TopBarProps> = ({ barLocation }) => {
               >
                 <button
                   type="button"
+                  role="button"
                   className="self-center rounded bg-lime-500 hover:bg-lime-600 text-white font-semibold py-2 px-4 text-center cursor-pointer"
                 >
                   Log In
