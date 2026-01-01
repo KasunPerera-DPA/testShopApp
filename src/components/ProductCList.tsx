@@ -33,7 +33,8 @@ const ProductCList: React.FC<ProductCListProps> = ({}) => {
       setError(null); // Clear previous errors
 
       try {
-        const productList = await getProducts(accessToken);
+        //const productList = await getProducts(accessToken);
+        const productList = await getProducts();
         setProducts(productList ? productList : []); // Set the retrieved data
       } catch (err) {
         // Handle the error from the service function
@@ -62,13 +63,15 @@ const ProductCList: React.FC<ProductCListProps> = ({}) => {
     <div className="flex flex-wrap gap-8 p-15">
       {/* products.length */}
       {products.map((product, index) => (
-        <ProductCard
-          key={index}
-          prodID={product.prodId}
-          prodName={product.prodName}
-          prodPrice={product.prodPrice}
-          prodImage={product.prodImage}
-        />
+        <div data-testid="productCard" key={`productCard_${index}`}>
+          <ProductCard
+            key={index}
+            prodID={product.prodId}
+            prodName={product.prodName}
+            prodPrice={product.prodPrice}
+            prodImage={product.prodImage}
+          />
+        </div>
       ))}
     </div>
   );

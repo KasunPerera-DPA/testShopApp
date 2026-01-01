@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useCart } from "@/lib/CartContext";
-import userDetails from "@/app/login/userDetails";
+import { useUser } from "@auth0/nextjs-auth0/client";
 import { addOrder } from "@/lib/orderService";
 import {
   OrderSummeryProps,
@@ -39,7 +39,7 @@ const OrderSummery: React.FC<OrderSummeryProps> = ({
     getToken();
   }, []);
 
-  const user = userDetails();
+  const user = useUser();
 
   const submitOrder = async () => {
     // Logic to update cart context
@@ -72,7 +72,7 @@ const OrderSummery: React.FC<OrderSummeryProps> = ({
 
     const newOrderData: OrdersDtoAtomic = {
       orderId: orderId,
-      userId: user ? user.email : "no user",
+      userId: user ? user.user?.email : "no user",
       orderDate: new Date().toISOString(),
       deliveryaddress: deliveryAddress,
       billTotal: cartTotal,

@@ -5,7 +5,7 @@ import React from "react";
 import { FaCartPlus, FaMagnifyingGlass } from "react-icons/fa6";
 import { useCart } from "@/lib/CartContext";
 import { CartItem } from "@/lib/types";
-import userDetails from "@/app/login/userDetails";
+import { useUser } from "@auth0/nextjs-auth0/client";
 import toast from "react-hot-toast";
 
 interface ProductCardProps {
@@ -23,7 +23,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
 }) => {
   const { addItemToCart } = useCart();
 
-  const user = userDetails();
+  const user = useUser();
 
   const handleclickfunc = (loggedUser: any) => {
     loggedUser
@@ -52,8 +52,12 @@ const ProductCard: React.FC<ProductCardProps> = ({
           </div>
           <div className="justify-end flex items-center">
             <button
-              onClick={() => handleclickfunc(user ? user : "")}
+              onClick={() =>
+                handleclickfunc(user ? user.user?.email : undefined)
+              }
               type="button"
+              aria-label="Add"
+              data-testid="add-icon-button"
               className="rounded-none text-lime-500 hover:text-lime-600 text-4xl font-semibold cursor-pointer"
             >
               <FaCartPlus />

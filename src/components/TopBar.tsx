@@ -39,7 +39,7 @@ const TopBar: React.FC<TopBarProps> = ({ barLocation }) => {
     : "Loading cart...";
 
   return (
-    <div className="flex flex-col w-full">
+    <div className="flex flex-col w-full" role="banner">
       <div className="flex flex-row justify-between gap-4 items-center bg-lime-500 border-b-2 border-b-lime-600 px-10 py-10">
         <div className="flex flex-row justify-start gap-4 items-center">
           <h1 className="text-4xl font-semibold text-black dark:text-zinc-50">
@@ -72,7 +72,9 @@ const TopBar: React.FC<TopBarProps> = ({ barLocation }) => {
                       onClick={() => showHideDetails(false)}
                     >
                       <FaCartShopping className="inline text-2xl" />
-                      <sup className="pl-2">{cartText}</sup>
+                      <sup data-testid="cartTextLabel" className="pl-2">
+                        {cartText}
+                      </sup>
                     </div>
                   </div>
 

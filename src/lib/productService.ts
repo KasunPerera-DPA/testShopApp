@@ -19,23 +19,18 @@ const api: AxiosInstance = axios.create({
 // GET (Read All)
 // Returns a Promise that resolves to an array of ProductsDto
 export const getProducts = async (
-  token: string | undefined
+  token?: string | undefined
 ): Promise<ProductsDto[] | null> => {
   try {
-    if (token) {
-      const response: AxiosResponse<ProductsDto[]> = await axios.get(
-        API_BASE_URL,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
-          },
-        }
-      );
-      return response.data;
-    } else {
-      return null;
-    }
+    const response: AxiosResponse<ProductsDto[]> = await axios.get(
+      API_BASE_URL,
+      {
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }
+    );
+    return response.data;
   } catch (error: any) {
     // Better error handling using the error object from Axios
     throw new Error(error.response?.data?.title || error.message);
